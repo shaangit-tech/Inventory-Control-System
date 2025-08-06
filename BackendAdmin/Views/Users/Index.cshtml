@@ -1,0 +1,75 @@
+﻿@model List<BackendAdmin.Models.UserViewModel>
+@{
+    ViewData["Title"] = "User Management";
+}
+@{
+    var selectedRole = Context.Request.Query["role"].ToString();
+}
+
+<h2>User Management</h2>
+
+<form asp-action="Index" method="get" class="mb-3">
+    <select name="role" class="form-select w-auto d-inline">
+        <option value="">All Roles</option>
+        @foreach (var role in ViewBag.AllRoles as List<string>)
+        {
+            <option value="@role" selected="@(selectedRole == role)">@role</option>
+        }
+    </select>
+    <button type="submit" class="btn btn-primary ms-2">Filter</button>
+</form>
+
+<table class="table table-bordered table-striped table-hover">
+    <thead>
+        <tr class="table-primary">
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Roles</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.FullName</td>
+                <td>@user.Email</td>
+                <td>@string.Join(",",user.Roles)</td>
+                <td>
+                    <!-- Toggle Admin Button -->
+                    <form asp-action="ToggleRole" method="post" class="d-inline">
+                        <input type="hidden" name="userId" value="@user.Id">
+                        <input type="hidden" name="role" value="Admin">
+                        <button type="submit" class="btn btn-sm @(user.Roles.Contains("Admin") ? "btn-warning" : "btn-primary")">
+                                @(user.Roles.Contains("Admin") ? "Remove Admin" : "Make Admin")
+                        </button>
+                    </form>
+
+                    <!-- Lock -->
+                    <form asp-action="LockUser" method="post" class="d-inline">
+                        <input type="hidden" name="userId" value="@user.Id" />
+                        <button class="btn btn-sm btn-warning">Lock</button>
+                    </form>
+
+                    <!-- Delete -->
+                    <form asp-action="DeleteUser" method="post" class="d-inline" onsubmit="return confirm('Are you sure?');">
+                        <input type="hidden" name="userId" value="@user.Id" />
+                        <button class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+
+                    <!-- Role Assignment Dropdown -->
+                    <form asp-action="SetRole" method="post" class="d-flex gap-1 mt-1">
+                        <input type="hidden" name="userId" value="@user.Id" />
+                        <select name="role" class="form-select form-select-sm">
+                                @foreach (var role in ViewBag.AllRoles as List<string>)
+                                {
+                                <option value="@role" selected="@(user.Roles.Contains(role))">@role</option>
+                                }
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-success">Set Role</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

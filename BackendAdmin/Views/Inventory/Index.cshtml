@@ -1,0 +1,62 @@
+﻿@model List<InventoryAPI.Models.InventoryItem>
+@{
+    ViewData["Title"] = "Inventory List";
+    var currentPage = ViewBag.CurrentPage as int? ?? 1;
+    var totalPages = ViewBag.TotalPages as int? ?? 1;
+}
+@{
+    string currentSort = ViewBag.Sort as string ?? "name";
+    string currentOrder = ViewBag.Order as string ?? "asc";
+
+    Func<string, string> sortUrl = column =>
+    {
+        var newOrder = (currentSort == column && currentOrder == "asc") ? "desc" : "asc";
+        return $"?search={ViewBag.CurrentSearch}&sort={column}&order={newOrder}";
+    };
+}
+
+<h2>Inventory Items</h2>
+
+<form method="get" class="mb-3">
+    <input type="text" name="search" class="form-control w-25 d-inline" placeholder="Search..." value="@ViewBag.CurrentSearch" />
+    <button type="submit" class="btn btn-primary">Search</button>
+    <a href="@Url.Action("Create")" class="btn btn-success float-end">Add New</a>
+</form>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th><a href="@sortUrl("name")">Name</a></th>
+            <th><a href="@sortUrl("quantity")">Quantity</a></th>
+            <th><a href="@sortUrl("price")">Price</a></th>
+            <th>Category</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Quantity</td>
+                <td>@item.Price</td>
+                <td>@item.Category?.Name</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<nav>
+    <ul class="pagination">
+        @for (int i = 1; i <= totalPages; i++)
+        {
+            <li class="page-item @(i == currentPage ? "active" : "")">
+                <a class="page-link" href="?page=@i&search=@ViewBag.CurrentSearch&sort=@currentSort&order=@currentOrder">@i</a>
+            </li>
+        }
+    </ul>
+</nav>
