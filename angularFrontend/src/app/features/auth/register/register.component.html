@@ -1,0 +1,32 @@
+<mat-card class="auth-card">
+  <h2 class="text-center">Register</h2>
+
+  <form (submit)="register()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Username</mat-label>
+      <input matInput [(ngModel)]="model.username" name="username" required>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput [(ngModel)]="model.email" name="email" required>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Full Name</mat-label>
+      <input matInput [(ngModel)]="model.fullName" name="fullName" required>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Password</mat-label>
+      <input matInput [(ngModel)]="model.password" name="password" type="password" required>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" class="full-width" type="submit">Register</button>
+  </form>
+
+  <p class="text-center mt-3">
+    Already have an account?
+    <a routerLink="/auth/login">Login here</a>
+  </p>
+</mat-card>

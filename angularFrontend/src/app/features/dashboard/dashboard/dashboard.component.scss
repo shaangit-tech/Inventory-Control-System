@@ -1,0 +1,73 @@
+.card-container {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.category-card {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  padding: 1rem;
+  flex: 1 1 200px;
+}
+
+.category-card mat-icon {
+  font-size: 40px;
+  margin-right: 1rem;
+  color: #673ab7; /* Deep Purple */
+}
+
+.category-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+
+mat-card {
+  min-width: 180px;
+  padding: 1rem;
+}
+
+.summary-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  flex: 1;
+  color: #fff;
+  font-weight: 500;
+}
+
+.summary-card mat-icon {
+  font-size: 40px;
+  margin-right: 1rem;
+}
+
+.summary-card.total {
+  background: #3f51b5; /* Indigo */
+}
+
+.summary-card.low {
+  background: #f44336; /* Red */
+}
+
+mat-card {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+mat-card:hover {
+  transform: scale(1.03);
+}
+
+@media (max-width: 600px) {
+  .summary-row, .card-container {
+    flex-direction: column;
+  }
+}

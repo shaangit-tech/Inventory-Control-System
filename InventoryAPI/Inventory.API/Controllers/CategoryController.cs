@@ -9,7 +9,7 @@ namespace InventoryAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [EnableCors("AllowAngularOrigin")]
+    [EnableCors("AllowFrontendOrigin")]
     public class CategoryController : ControllerBase
     {
         private readonly AppDbContext _context;

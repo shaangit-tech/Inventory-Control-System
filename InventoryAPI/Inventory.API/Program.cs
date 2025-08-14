@@ -42,10 +42,15 @@ builder.Services.AddAuthentication(options =>
 // Add CORS policy
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAngularOrigin",
+    options.AddPolicy("AllowFrontendOrigin",
         builder =>
         {
-            builder.WithOrigins("http://localhost:4200", "https://localhost:4200")
+            builder.WithOrigins(
+                "http://localhost:4200",  // Angular 
+                "https://localhost:4200",
+                "http://localhost:5173",  // React Vite
+                "https://localhost:5173"
+                )
                    .AllowAnyHeader()
                    .AllowAnyMethod()
                    .AllowCredentials();
@@ -70,7 +75,7 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 
-app.UseCors("AllowAngularOrigin");
+app.UseCors("AllowFrontendOrigin");
 
 app.UseAuthentication();
 

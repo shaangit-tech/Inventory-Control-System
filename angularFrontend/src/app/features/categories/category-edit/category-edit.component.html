@@ -1,0 +1,14 @@
+<mat-card>
+    <h2>{{ isEdit ? 'Edit' : 'Add' }} Category</h2>
+
+    <form (ngSubmit)="save()" #form="ngForm">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Category Name</mat-label>
+        <input matInput name="name" [(ngModel)]="category.name" required />
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit">
+        {{ isEdit ? 'Update' : 'Create' }}
+      </button>
+    </form>
+  </mat-card>
